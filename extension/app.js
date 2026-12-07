@@ -262,6 +262,7 @@ function refresh() {
   if (scheduled) [count, countLabel] = ["?", "開放後才知道"];
   else if (loginState === "checking") [count, countLabel] = ["…", "確認登入中"];
   else if (loginState === "ok" && checking) [count, countLabel] = ["…", "查詢中"];
+  else if (loginState === "ok" && !checkedValue("date")) [count, countLabel] = ["0", "這段期間額滿或休館"];
   else if (loginState === "ok" && !checkedValue("QTime")) [count, countLabel] = ["0", "這天已全滿"];
   else if (counts) {
     if (hours === 2) {
@@ -570,7 +571,13 @@ function updateNextOpen() {
   nextOpenCard.hidden = scheduleToggle.checked;
   document.getElementById("nextOpenLabel").textContent = `下次開放・${SITES[place].name}${SPORTS[sport].name}`;
   document.getElementById("nextOpenDay").textContent = formatDay(nextOpenDate(place));
-  const s = Math.max(0, Math.ceil((nextOpenAt() - new Date()) / 1000));
+  // 官網月曆顯示那天休館或額滿就不能自動搶
+  const days = calendarKey === `${place}|${sport}` ? calendar : null;
+  const status = days?.get(formatDate(nextOpenDate(place)));
+  const nextOpenButton = document.getElementById("nextOpenButton");
+  nextOpenButton.disabled = status === "closed" || status === "full";
+  nextOpenButton.textContent = status === "closed" ? "休館" : status === "full" ? "額滿" : "自動搶";
+  const s =Math.max(0, Math.ceil((nextOpenAt() - new Date()) / 1000));
   const pad2 = (n) => String(n).padStart(2, "0");
   document.getElementById("nextOpenCount").textContent = `${pad2(Math.floor(s / 3600))}:${pad2(Math.floor((s % 3600) / 60))}:${pad2(s % 60)} 後`;
 }

@@ -814,6 +814,12 @@ input {
   background: var(--lime-soft);
 }
 
+.btn-chip:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  background: transparent;
+}
+
 .error {
   margin: 0;
   padding: 12px 14px;
