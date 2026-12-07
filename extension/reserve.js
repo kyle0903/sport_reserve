@@ -4,14 +4,15 @@ export const SITES = {
   SC: { name: "三重", base: "https://fe.xuanen.com.tw/fe01.aspx", sports: ["badminton", "pickleball"] },
   LZ: { name: "蘆洲", base: "https://bcc.xuanen.com.tw/cc01.aspx", sports: ["badminton"] },
   BQ: { name: "板橋", base: "https://bbq.xuanen.com.tw/bq01.aspx", sports: ["badminton"] },
+  SM: { name: "蘆洲三民", base: "https://bwd.xuanen.com.tw/wd46.aspx", sports: ["badminton", "pickleball"] },
 };
 // 網站的運動代碼（網址中的 PT）
 export const SPORTS = {
   badminton: { name: "羽球", pt: 1 },
   pickleball: { name: "匹克球", pt: 13 },
 };
-// 可預約到幾天後：三重今天～7 天後，蘆洲、板橋今天～6 天後
-export const ADVANCE_DAYS = { SC: 7, LZ: 6, BQ: 6 };
+// 可預約到幾天後：三重今天～7 天後，蘆洲、板橋、蘆洲三民今天～6 天後
+export const ADVANCE_DAYS = { SC: 7, LZ: 6, BQ: 6, SM: 6 };
 
 
 export class LoginError extends Error {
